@@ -1,0 +1,43 @@
+[server]
+host = "127.0.0.1"
+port = 5001
+log_level = "INFO"
+dry_run = true
+
+[symbols]
+symbols = ["EURUSD", "GBPUSD"]
+timeframe = "M5"
+bars = 200
+
+[filters]
+trade_start = "08:00"
+trade_end = "16:00"
+session_timezone = "broker"
+max_spread_pips = 2.5
+trend_slope_threshold = 0.00005
+trend_lookback = 10
+allow_weekend_testing = true
+
+[strategy]
+fast_ema = 20
+slow_ema = 50
+atr_period = 14
+atr_mult_sl = 1.5
+rr = 2.0
+min_atr = 0.0004
+pullback_tolerance_atr = 0.5
+
+[risk]
+risk_per_trade = 0.005
+max_margin_usage = 0.30
+max_open_trades = 1
+max_daily_loss_pct = 0.03
+correlation_block = true
+
+[ml]
+enabled = false
+threshold = 0.60
+model_path = "models/filter_model.pkl"
+
+[data]
+dataset_path = "data/trade_candidates.csv"
